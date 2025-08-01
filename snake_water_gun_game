@@ -1,0 +1,51 @@
+import random
+from colorama import Fore, Back, Style, init
+init()
+
+computer = random.choice([0,1,-1])
+
+print(r"""
+                        ███████╗████████╗ █████╗ ██████╗ ████████╗
+                        ██╔════╝╚══██╔══╝██╔══██╗██╔══██╗╚══██╔══╝
+                        ███████╗   ██║   ███████║██████╔╝   ██║   
+                        ╚════██║   ██║   ██╔══██║██╔══██╗   ██║   
+                        ███████║   ██║   ██║  ██║██║  ██║   ██║   
+                        ╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝
+""")
+
+print(Style.BRIGHT + "\n------------------------THIS IS THE GAME OF SNAKE WATER AND GUN-----------------------------------\n" + Style.RESET_ALL)
+# print("------------------------THIS IS THE GAME OF SNAKE WATER AND GUN-----------------------------------\n")
+
+print(Back.GREEN + "You have to also choose Snake for: \'s\' and water for: \'g\' and gun for: \'g\'" + Style.RESET_ALL)
+youStr = input("\nEnter a character for choose Snake, water, gun: ")
+youStr = youStr.lower()
+
+yourDict = {"snake":1,"water":-1,"gun":0}
+reverseDict = {1:"snake",-1:"water",0:"gun"}
+you = yourDict[youStr]
+
+print(f"You choose 👉 {reverseDict[you]} \nComputer choose 👉 {reverseDict[computer]}")
+
+
+if(computer == you):
+    print("\n\n")
+    print("  ╔══════════════════════════╗")
+    print("  ║       GAME OVER! ☠️      ║")
+    print("  ╚══════════════════════════╝")
+    print("\n  Better luck next time!\n")
+else:
+
+    if(computer == -1 and you == 1):
+        print(Fore.GREEN + Style.BRIGHT + "\n                    ✓ VICTORY! 🏆\n" + Style.RESET_ALL)
+    elif(computer == -1 and you == 0):
+        print(Fore.RED + Style.BRIGHT + "\n                      ✗ DEFEAT! 💀\n" + Style.RESET_ALL)
+    elif(computer == 1 and you == -1):
+        print(Fore.RED + Style.BRIGHT + "\n                      ✗ DEFEAT! 💀\n" + Style.RESET_ALL)
+    elif(computer == 1 and you == 0):
+        print(Fore.GREEN + Style.BRIGHT + "\n                    ✓ VICTORY! 🏆\n" + Style.RESET_ALL)
+    elif(computer == 0 and you == -1):
+        print(Fore.GREEN + Style.BRIGHT + "\n                    ✓ VICTORY! 🏆\n" + Style.RESET_ALL)
+    elif(computer == 0 and you == 1):
+        print(Fore.RED + Style.BRIGHT + "\n                      ✗ DEFEAT! 💀\n" + Style.RESET_ALL)
+    else:
+        print("\033[33mSOMETHING WENT WRONG!!!!!\033[0m")
